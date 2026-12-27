@@ -1,4 +1,4 @@
--- Change anything here and save. SixM restarts the chat by itself, even while you are playing.
+-- Change anything here and save. SudoSix restarts the chat by itself, even while you are playing.
 
 Config = {}
 
