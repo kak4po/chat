@@ -32,7 +32,9 @@ New servers made with SudoSix already have it. To add it yourself:
 1. Download this repository (**Code > Download ZIP**).
 2. Put the files in your server's `resources` folder, in a folder called `chat`.
 3. Add this line to your `server.cfg`:
-
+```
+ensure chat
+```
 ## Settings
 
 Everything is in `config.lua`. Save the file and the chat restarts by itself, even while you are playing.
