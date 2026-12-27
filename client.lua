@@ -9,7 +9,7 @@ local typing, back, scroll, shown = false, 0, 0, -1000000
 local plain, bold = { size = Config.TextSize }, { size = Config.TextSize, bold = true }
 local tall = Config.TextSize + 8
 
-local function width(text, style) return SixM.GetTextWidth(text, style) end
+local function width(text, style) return SudoSix.GetTextWidth(text, style) end
 
 -- Splits a text into lines that fit. The first one has less room, because the name is in front of it.
 local function wrap(text, first)
@@ -60,7 +60,7 @@ RegisterNetEvent('chat:clear', function() rows = {} end)
 
 local function close()
     typing, scroll, shown = false, 0, GetGameTimer()
-    SixM.StopTyping()
+    SudoSix.StopTyping()
 end
 
 local function send(text)
@@ -78,7 +78,7 @@ end
 
 local function older(step)
     back = math.clamp(back + step, 0, #sent)
-    SixM.SetTyping(back == 0 and '' or sent[#sent + 1 - back])
+    SudoSix.SetTyping(back == 0 and '' or sent[#sent + 1 - back])
 end
 
 local function rgba(c, a) return { c[1], c[2], c[3], a } end
@@ -89,9 +89,9 @@ local function draw(alpha)
     for i = math.max(1, last - Config.Lines + 1), last do
         local row = rows[i]
         local wide = row.x + width(row.text, plain)
-        SixM.DrawRect(Config.X - 8, y, (typing and Config.Width or wide) + 16, tall, 24, 24, 26, alpha * 0.6)
-        if row.name then SixM.DrawText(row.name, Config.X, y, { size = Config.TextSize, bold = true, height = tall, color = rgba(row.nameColor, alpha) }) end
-        if row.text ~= '' then SixM.DrawText(row.text, Config.X + row.x, y, { size = Config.TextSize, height = tall, color = rgba(row.textColor, alpha) }) end
+        SudoSix.DrawRect(Config.X - 8, y, (typing and Config.Width or wide) + 16, tall, 24, 24, 26, alpha * 0.6)
+        if row.name then SudoSix.DrawText(row.name, Config.X, y, { size = Config.TextSize, bold = true, height = tall, color = rgba(row.nameColor, alpha) }) end
+        if row.text ~= '' then SudoSix.DrawText(row.text, Config.X + row.x, y, { size = Config.TextSize, height = tall, color = rgba(row.textColor, alpha) }) end
         y += tall
     end
     return y
@@ -100,8 +100,8 @@ end
 -- The box you type in. A long text moves along so you always see where you are.
 local function drawBox(y, text, before)
     y += 6
-    SixM.DrawRect(Config.X - 8, y, Config.Width + 16, tall + 10, 24, 24, 26, 225)
-    SixM.DrawRect(Config.X - 8, y, 4, tall + 10, 154, 108, 74, 255)
+    SudoSix.DrawRect(Config.X - 8, y, Config.Width + 16, tall + 10, 24, 24, 26, 225)
+    SudoSix.DrawRect(Config.X - 8, y, 4, tall + 10, 154, 108, 74, 255)
     local room, from = Config.Width - 16, 1
     while width(before:sub(from), plain) > room do from = utf8.offset(before, 2, from) or #before + 1 end
     local rest = text:sub(from)
@@ -109,15 +109,15 @@ local function drawBox(y, text, before)
     local style = { size = Config.TextSize, height = tall + 10, color = rgba(Config.TextColor, 255) }
     if text == '' then
         style.color = rgba(Config.InfoColor, 170)
-        SixM.DrawText('Say something, or / for a command', Config.X + 8, y, style)
+        SudoSix.DrawText('Say something, or / for a command', Config.X + 8, y, style)
     elseif rest ~= '' then
-        SixM.DrawText(rest, Config.X + 4, y, style)
+        SudoSix.DrawText(rest, Config.X + 4, y, style)
     end
-    if GetGameTimer() % 1060 < 530 then SixM.DrawRect(Config.X + 4 + width(before:sub(from), plain), y + 7, 2, tall - 4, 241, 230, 210, 255) end
+    if GetGameTimer() % 1060 < 530 then SudoSix.DrawRect(Config.X + 4 + width(before:sub(from), plain), y + 7, 2, tall - 4, 241, 230, 210, 255) end
 end
 
 local function step()
-    local text, before, keys = SixM.GetTyping()
+    local text, before, keys = SudoSix.GetTyping()
     if not text then close() return end -- the F8 console took over
     for _, key in ipairs(keys) do
         if key == 'ENTER' then send(text) return
@@ -130,7 +130,7 @@ local function step()
 end
 
 RegisterCommand('chat', function()
-    if typing or not SixM.StartTyping('', Config.MaxLength) then return end
+    if typing or not SudoSix.StartTyping('', Config.MaxLength) then return end
     typing, back = true, 0
     CreateThread(function() while typing do step() Wait(0) end end)
 end, false, 'opens the chat')
