@@ -1,8 +1,8 @@
 # Chat
 
-A simple text chat for SixM servers. Press **T** to talk to everyone.
+A simple text chat for VI servers. Press **T** to talk to everyone.
 
-It is one of the resources every new SixM server starts with. When you click **Create server** in SudoSix, the newest version is downloaded from here.
+It is one of the resources every new VI server starts with. When you click **Create server** in SudoSix, the newest version is downloaded from here.
 
 ## What it does
 
@@ -32,12 +32,6 @@ New servers made with SudoSix already have it. To add it yourself:
 1. Download this repository (**Code > Download ZIP**).
 2. Put the files in your server's `resources` folder, in a folder called `chat`.
 3. Add this line to your `server.cfg`:
-
-```
-ensure chat
-```
-
-It needs a version of SixM that lets resources take typed text (`SixM.StartTyping`).
 
 ## Settings
 
@@ -92,5 +86,3 @@ TriggerClientEvent('chat:clear', -1)
 | `config.lua` | Your settings |
 | `client.lua` | What each player sees and types |
 | `server.lua` | Checks messages and sends them to everyone |
-
-SixM is a fan-made project. It is not connected to Rockstar Games or Take-Two Interactive.
